@@ -115,3 +115,6 @@ sudo ls -la /root/
   - 認証情報やヒントを HTML コメントや `robots.txt` に残さないこと。
   - Web 経由で OS コマンドを実行できる管理機能を公開しないこと。
   - 最小権限の原則に従い、`www-data` のような Web サービス実行ユーザーに `(ALL) NOPASSWD: ALL` のような過剰な `sudo` 権限を付与しないこと。
+- **gobusterのオプション**
+  - -x オプション(拡張子指定)を付けること。login、admin のような単語に対して login.php、admin.php のような形も試せる。
+  - php 以外にも txt、html、bak あたりを一緒に指定しておくと、思わぬファイルが見つかることがあります。
