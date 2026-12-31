@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #14181d);
+  --text: light-dark(#1f2328, #d9dfe6);
+  --muted: light-dark(#59636e, #9aa5b1);
+  --line: light-dark(#d5dae0, #333b45);
+  --soft: light-dark(#f4f6f8, #1d232a);
+  --link: light-dark(#0b5cad, #79b8ff);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 48rem;
+  padding: 0 1.25rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+a { color: var(--link); }
+h1, h2, h3 { line-height: 1.4; }
+h2 { margin-top: 3rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--line); }
+h3 { margin-top: 2rem; }
+
+.site-header { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.site-header a { color: inherit; font-weight: 600; text-decoration: none; }
+.site-footer { margin-top: 4rem; padding: 1rem 0 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
+
+.room-list { padding: 0; list-style: none; }
+.room-list li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.room-list a { font-size: 1.15rem; font-weight: 600; }
+.room-meta { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0.25rem 0 0; color: var(--muted); font-size: 0.875rem; }
+
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1.25rem; padding: 1rem; background: var(--soft); border-radius: 6px; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; }
+
+.toc summary { cursor: pointer; }
+.toc ul { padding-left: 1rem; list-style: none; }
+.toc .depth-3 { padding-left: 1.25rem; }
+
+code { font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; font-size: 0.9em; }
+:not(pre) > code { padding: 0.15em 0.35em; background: var(--soft); border-radius: 4px; }
+pre { padding: 1rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; line-height: 1.6; overflow-wrap: normal; }
+
+@media (prefers-color-scheme: dark) {
+  .astro-code, .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
