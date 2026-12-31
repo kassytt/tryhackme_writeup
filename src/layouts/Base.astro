@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="site-header"><a href="/">TryHackMe Writeups</a></header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <p>無料ルームの学習記録です。フラグと解答はマスクしています。許可のない環境で試さないでください。</p>
+      <p><a href="https://github.com/kassytt/tryhackme_writeup">GitHub</a></p>
+    </footer>
+  </body>
+</html>

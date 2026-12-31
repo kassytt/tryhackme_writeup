@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const rooms = (await getCollection('rooms')).sort((a, b) => b.id.localeCompare(a.id));
+---
+
+<Base title="TryHackMe Writeups" description="TryHackMe の無料ルームの演習記録と、そこで得たノウハウ">
+  <h1>TryHackMe Writeups</h1>
+  <p>TryHackMe の無料ルームの演習記録です。答えではなく、調査の手順と考え方をまとめています。</p>
+  <ul class="room-list">
+    {
+      rooms.map(({ id, data }) => (
+        <li>
+          <a href={`/rooms/${id}/`}>{data.title}</a>
+          <p class="room-meta">
+            <time datetime={data.date}>{data.date}</time>
+            <span>難易度: {data.difficulty}</span>
+            <span>{data.genres.join(' / ')}</span>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
